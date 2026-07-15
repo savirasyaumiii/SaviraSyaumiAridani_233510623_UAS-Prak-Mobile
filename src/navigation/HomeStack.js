@@ -1,0 +1,19 @@
+// src/navigation/HomeStack.js
+// Nested stack di dalam tab "Home" supaya user bisa masuk ke Detail Produk
+// tanpa kehilangan bottom tab bar (poin #6 Navigasi).
+
+import React from "react";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import HomeScreen from "../screens/HomeScreen";
+import ProductDetailScreen from "../screens/ProductDetailScreen";
+
+const Stack = createNativeStackNavigator();
+
+export default function HomeStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="Katalog" component={HomeScreen} />
+      <Stack.Screen name="ProductDetail" component={ProductDetailScreen} />
+    </Stack.Navigator>
+  );
+}
